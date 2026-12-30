@@ -17,18 +17,95 @@ void Add(float A, float B)
 }
 
 
+class ASlime : AMonster
+{
+public:
+	void Move()
+	{
+		std::cout << "미끄러져서";
+		ACharacter::Move();
+	}
+};
+
+class ABoar : AMonster
+{
+public:
+	void Move()
+	{
+		std::cout << "달려서";
+		ACharacter::Move();
+	}
+};
+
+class AGoblin : AMonster
+{
+public:
+	void Move()
+	{
+		std::cout << "걸어서";
+		ACharacter::Move();
+	}
+};
+
+
 int main()
 {
-	APlayer Player;
-	AMonster Monster;
+	APlayer* Player;
+	AMonster* Monsters;
 
-	Player.Move();
-	Monster.Move();
+	ASlime* Slimes;
+	int SlimesCount = 5;
+	ABoar* Boars;
+	int BoarsCount = 2;
+	AGoblin* Goblins;
+	int GoblinsCount = 10;
 
-	//Add_2
-	Add(1.3f, 2.4f);
+	Slimes = new ASlime[SlimesCount];
+	Boars = new ABoar[BoarsCount];
+	Goblins = new AGoblin[GoblinsCount];
 
-	std::cout << Player;
+
+
+	Player = new APlayer;
+	Monsters = new AMonster[3];
+	int MonstersCount = 3;
+
+	for (int i = 0; i < 1; ++i)
+	{
+		Player->Move();
+	}
+	//for (int i = 0; i < MonstersCount; ++i)
+	//{
+	//	Monsters[i].Move();
+	//}
+
+	for (int i = 0; i < SlimesCount; ++i)
+	{
+		Slimes[i].Move();
+	}
+
+	for (int i = 0; i < BoarsCount; ++i)
+	{
+		Boars[i].Move();
+	}
+
+	for (int i = 0; i < GoblinsCount; ++i)
+	{
+		Goblins[i].Move();
+	}
+
+	delete Player;
+	Player = nullptr;
+	delete[] Monsters;
+	Monsters = nullptr;
+
+	delete[] Goblins;
+	Goblins = nullptr;
+	delete[] Slimes;
+	Slimes = nullptr;
+	delete[] Boars;
+	Boars = nullptr;
+
 
 	return 0;
 }

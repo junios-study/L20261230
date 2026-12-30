@@ -5,5 +5,6 @@
 class AMonster : public ACharacter
 {
 public:
+	void Move();
 };
 

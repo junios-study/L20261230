@@ -2,7 +2,7 @@
 #include "Vector2D.h"
 #include "Character.h"
 
-class APlayer : public ACharacter
+class APlayer : public ACharacter 
 {
 public:
 	//override -> important
