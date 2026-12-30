@@ -1,35 +1,34 @@
 #include <iostream>
+#include "Player.h"
+#include "Monster.h"
 
-class UTexture
+
+//name mangling
+//Add_1, Add_2
+//overload, ¿Á¡§¿«
+void Add(int A, int B)
 {
-public:
-	int Data;
+	std::cout << A + B << std::endl;
+}
 
-};
-
-void SetNumber(UTexture* Number, int Index, int Value)
+void Add(float A, float B)
 {
-	Number[Index].Data = Value;
+	std::cout << A + B << std::endl;
 }
 
 
 int main()
 {
-	UTexture* Texture = new UTexture[10];
+	APlayer Player;
+	AMonster Monster;
 
-	for (int i = 0; i < 10; ++i)
-	{
-		SetNumber(Texture, i, i * 10);
-	}
+	Player.Move();
+	Monster.Move();
 
-	for (int i = 0; i < 10; ++i)
-	{
-		std::cout << (*(Texture + i)).Data << std::endl;
-		std::cout << (Texture + i)->Data << std::endl;
-		std::cout << Texture[i].Data << std::endl;
-	}
+	//Add_2
+	Add(1.3f, 2.4f);
 
-	delete[] Texture;
+	std::cout << Player;
 
 	return 0;
 }

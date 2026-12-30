@@ -5,5 +5,9 @@
 class APlayer : public ACharacter
 {
 public:
+	//override -> important
+	void Move();
+
+
 };
 

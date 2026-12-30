@@ -1,7 +1,8 @@
 #pragma once
 #include "Vector2D.h"
+#include "Actor.h"
 
-class ACharacter
+class ACharacter : public AActor
 {
 public:
 	FVector2D Location;
