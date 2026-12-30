@@ -1,15 +1,9 @@
 #pragma once
 #include "Vector2D.h"
+#include "Character.h"
 
-class APlayer
+class APlayer : public ACharacter
 {
 public:
-	FVector2D Location;
-
-	char Shape;
-
-	float Attack;
-	float HP;
-	float Defence;
 };
 
