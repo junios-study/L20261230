@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Player.h"
 #include "Monster.h"
+#include <vector> //container, 가변 배열
 
 
 //name mangling
@@ -47,30 +48,38 @@ public:
 	}
 };
 
+//실행 될때 마다.
+//총 몬스터 숫자는 10마리고 비율은 임의로 바뀌어 생성되게 해주세요.
+
 int main()
 {
 	int SlimesCount = 5;
 	int BoarsCount = 2;
 	int GoblinsCount = 10;
 
+	//다형성
+	//부모 클래스 포인터 변수에 자식 인스턴스를 넣고 싶어요.
 	//가변 배열, DataStructure, STL
-	ACharacter* Characters[18];
+	//ACharacter* Characters[18];
+	std::vector<ACharacter*> Characters;
 
-	Characters[0] = new APlayer();
-	for (int i = 1; i < 1 + SlimesCount; ++i)
+	Characters.push_back(new APlayer());
+	for (int i = 0; i < SlimesCount; ++i)
 	{
-		Characters[i] = new ASlime();
+		Characters.push_back(new ASlime());
 	}
-	for (int i = 1 + SlimesCount; i < 1 + SlimesCount + BoarsCount; ++i)
+	for (int i = 0; i < BoarsCount; ++i)
 	{
-		Characters[i] = new ABoar();
+		Characters.push_back(new ABoar());
 	}
-	for (int i = 1 + SlimesCount + BoarsCount; i < 1 + SlimesCount + BoarsCount + GoblinsCount; ++i)
+	for (int i = 0; i < GoblinsCount; ++i)
 	{
-		Characters[i] = new AGoblin();
+		Characters.push_back(new AGoblin());
 	}
 
-	for (int i = 0; i < 1 + SlimesCount + BoarsCount + GoblinsCount; ++i)
+	//모든 캐릭터가 이동한다.
+	//반복문 하나라 다하고 싶어요.
+	for (int i = 0; i < Characters.size(); ++i)
 	{
 		Characters[i]->Move();
 	}
