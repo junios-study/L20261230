@@ -17,7 +17,8 @@ public:
 
 	//member function
 	//method
-	void Move();
+	//자식에서 재정의 할수도 있으니,  vfptr 가르켜라
+	virtual void Move();
 	void Attack();
 	void Battle();
 	void Defence();

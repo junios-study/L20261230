@@ -17,94 +17,67 @@ void Add(float A, float B)
 }
 
 
-class ASlime : AMonster
+class ASlime : public AMonster
 {
 public:
-	void Move()
+	virtual void Move() override
 	{
 		std::cout << "미끄러져서";
 		ACharacter::Move();
 	}
 };
 
-class ABoar : AMonster
+class ABoar : public AMonster
 {
 public:
-	void Move()
+	virtual void Move() override
 	{
 		std::cout << "달려서";
 		ACharacter::Move();
 	}
 };
 
-class AGoblin : AMonster
+class AGoblin : public AMonster
 {
 public:
-	void Move()
+	virtual void Move() override
 	{
 		std::cout << "걸어서";
 		ACharacter::Move();
 	}
 };
 
-
 int main()
 {
-	APlayer* Player;
-	AMonster* Monsters;
-
-	ASlime* Slimes;
 	int SlimesCount = 5;
-	ABoar* Boars;
 	int BoarsCount = 2;
-	AGoblin* Goblins;
 	int GoblinsCount = 10;
 
-	Slimes = new ASlime[SlimesCount];
-	Boars = new ABoar[BoarsCount];
-	Goblins = new AGoblin[GoblinsCount];
+	//가변 배열, DataStructure, STL
+	ACharacter* Characters[18];
 
-
-
-	Player = new APlayer;
-	Monsters = new AMonster[3];
-	int MonstersCount = 3;
-
-	for (int i = 0; i < 1; ++i)
+	Characters[0] = new APlayer();
+	for (int i = 1; i < 1 + SlimesCount; ++i)
 	{
-		Player->Move();
+		Characters[i] = new ASlime();
 	}
-	//for (int i = 0; i < MonstersCount; ++i)
-	//{
-	//	Monsters[i].Move();
-	//}
-
-	for (int i = 0; i < SlimesCount; ++i)
+	for (int i = 1 + SlimesCount; i < 1 + SlimesCount + BoarsCount; ++i)
 	{
-		Slimes[i].Move();
+		Characters[i] = new ABoar();
+	}
+	for (int i = 1 + SlimesCount + BoarsCount; i < 1 + SlimesCount + BoarsCount + GoblinsCount; ++i)
+	{
+		Characters[i] = new AGoblin();
 	}
 
-	for (int i = 0; i < BoarsCount; ++i)
+	for (int i = 0; i < 1 + SlimesCount + BoarsCount + GoblinsCount; ++i)
 	{
-		Boars[i].Move();
+		Characters[i]->Move();
 	}
 
-	for (int i = 0; i < GoblinsCount; ++i)
-	{
-		Goblins[i].Move();
-	}
 
-	delete Player;
-	Player = nullptr;
-	delete[] Monsters;
-	Monsters = nullptr;
 
-	delete[] Goblins;
-	Goblins = nullptr;
-	delete[] Slimes;
-	Slimes = nullptr;
-	delete[] Boars;
-	Boars = nullptr;
+
 
 
 	return 0;

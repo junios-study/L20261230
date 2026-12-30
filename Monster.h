@@ -5,6 +5,6 @@
 class AMonster : public ACharacter
 {
 public:
-	void Move();
+	virtual void Move() override;
 };
 
