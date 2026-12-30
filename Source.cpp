@@ -1,39 +1,35 @@
 #include <iostream>
 
-
-class FParent
+class UTexture
 {
 public:
-	void Do()
-	{
-
-	}
-};
-
-class FChild1 : public FParent
-{
-public:
+	int Data;
 
 };
 
-class FChild2 : public FParent
+void SetNumber(UTexture* Number, int Index, int Value)
 {
-public:
-};
-
-//OOP 4´ë ¿ä¼Ò 
-//inheritance
+	Number[Index].Data = Value;
+}
 
 
 int main()
 {
-	FParent Parent;
+	UTexture* Texture = new UTexture[10];
 
-	Parent.Do();
-	FChild2 Child2;
+	for (int i = 0; i < 10; ++i)
+	{
+		SetNumber(Texture, i, i * 10);
+	}
 
-	Child2.Do();
+	for (int i = 0; i < 10; ++i)
+	{
+		std::cout << (*(Texture + i)).Data << std::endl;
+		std::cout << (Texture + i)->Data << std::endl;
+		std::cout << Texture[i].Data << std::endl;
+	}
 
+	delete[] Texture;
 
 	return 0;
 }
